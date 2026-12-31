@@ -4,7 +4,7 @@ A one-minute animated film that runs in the browser, for the New Year. First you
 
 Someone walks through a dark, snowy forest with a lantern. The wind almost puts it out, but they keep going. They rest while twelve small lights rise into the night, one for each month. They light an old lantern on a post for whoever comes next, then reach a mountain valley where other lanterns are moving in the dark, just before sunrise. There are no videos, photos, 3D models or sound recordings in this project. Every tree, snowflake, mountain and note is made in code.
 
-**Watch it:** add your Vercel link here
+**Watch it:** [first-snow-film.vercel.app](https://first-snow-film.vercel.app/)
 
 | | |
 |---|---|
