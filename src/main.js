@@ -204,7 +204,7 @@ function start() {
   let clock = 0, idle = 0, playing = false, paused = false, last = 0, slow = 0, count = 0, tried = 0, settled = false, ready = false, frame = 0;
   const did = { flakes: 0, fireworks: 0, wish: false, sent: false, to: '', cut: null, letter: false };      // what the visitor has made on this walk
   const sound = createSound();
-  const panel = createPanel(), trail = createTrail(go), walkOn = panel.button(WALK.on, () => go(trail.after(stop()))), again = panel.button(WALK.again, play), toStart = panel.button(CONTROLS.home, () => { home(); panel.focus(); });
+  const panel = createPanel(), trail = createTrail(go), walkOn = panel.button(WALK.on, () => go(trail.after(stop()))), again = panel.button(WALK.again, play), toHome = () => { home(); panel.focus(); }, toStart = panel.button(CONTROLS.home, toHome);
   const valley = createValley({
     lanterns, fireworks, sound, before: personal.lit.map((o) => ({ ...o, born: 0 })),
     onLit(what) { trail.done('valley'); counted.add(what === 'firework' ? 'fireworks' : 'lanterns'); if (what === 'firework') did.fireworks++; else if (valley.mine.length === 1 && !tree.open) panel.say(VALLEY.mine); },
@@ -261,9 +261,9 @@ function start() {
   const writer = panel.button(LETTER.write, () => letter.write());
   function nextYear() {
     const last = letter.latest();
-    if (last && !isOpen(last)) { panel.say(last.kept ? LETTER.waits(last.on) : LETTER.loose(last.on), [last.kept ? LETTER.again : LETTER.get, letter.keep]); panel.buttons(again, toStart); return; }
+    if (last && !isOpen(last)) { panel.say(last.kept ? LETTER.waits(last.on) : LETTER.loose(last.on), [last.kept ? LETTER.again : LETTER.get, letter.keep]); panel.buttons(again); return; }
     if (last && !readIt) panel.say(LETTER.ready(last.since), [LETTER.read, reader.onclick]); else panel.say(LETTER.ask(nextEve()));
-    panel.buttons(writer, again, toStart);
+    panel.buttons(writer, again);
   }
 
   function advance(dt) {
@@ -299,7 +299,7 @@ function start() {
     onChange(written) { if (written) { did.letter = true; trail.count('letter'); } if (at === 'sunrise' && !next) { nextYear(); panel.focus(); } },
   });
   const table = createTable({
-    sound, calm, gift: personal.cut, by: personal.from, wear: snow.wear, panel, walkOn, send: () => go('send'), progress: () => progress.open(),
+    sound, calm, gift: personal.cut, by: personal.from, wear: snow.wear, panel, walkOn, send: () => go('send'), progress: () => progress.open(), home: toHome,
     onSolved(before) { trail.done('snowflake'); if (!before) { did.flakes++; trail.count('snowflake'); friends?.quiet(); } }, onMade(cut) { trail.done('snowflake'); did.cut = cut; did.sent = false; },
   });
   const friends = account && createFriends({
@@ -330,7 +330,9 @@ function start() {
   const finish = () => { set('end'); trail.done('film'); trail.count('film'); };
   // the first screen
   const begin = panel.button(START.begin, play), walkers = personal.sent ? null : createWalkers((look) => { walker.wear(look); if (!playing) draw(clock); }), who = walkers && panel.button(START.walker, () => walkers.open());
+  // back to it, from the film and from every place
   function home() {
+    if (at === 'snowflake') table.hide(); if (at === 'valley') tree.leave(); blink = null; document.body.classList.remove('moving');
     clearTimeout(later); moved = dragging = paused = playing = false; document.body.classList.remove('paused'); sound.quiet(); sound.hush();
     next = null; dip = 1; since = 9; jump(0); set('start'); front(); draw(0); if (waiting()) roll();
   }
@@ -376,7 +378,8 @@ function start() {
   name('pause', CONTROLS.pause); name('rewind', CONTROLS.back(JUMP)); name('forward', CONTROLS.forward(JUMP)); $('seek').setAttribute('aria-label', CONTROLS.seek); $('home').textContent = CONTROLS.home;
   for (const n of document.querySelectorAll('#player text')) n.textContent = JUMP;
   $('seek').max = END; $('whole').textContent = clockText(END); $('player').hidden = $('home').hidden = still !== null;
-  for (const [id, what] of [['pause', () => hold(!paused)], ['rewind', () => by(-JUMP)], ['forward', () => by(JUMP)], ['home', () => { home(); panel.focus(); }]]) $(id).onclick = (e) => { if (e.detail) e.currentTarget.blur(); if (watching()) what(); };      // after a click the space bar should pause, not press that button again
+  for (const [id, what] of [['pause', () => hold(!paused)], ['rewind', () => by(-JUMP)], ['forward', () => by(JUMP)]]) $(id).onclick = (e) => { if (e.detail) e.currentTarget.blur(); if (watching()) what(); };      // after a click the space bar should pause, not press that button again
+  $('home').onclick = toHome;
   $('seek').oninput = () => { if (!watching()) return; dragging = true; seekTo(+$('seek').value); };
   const drop = () => { if (dragging) { dragging = false; seekTo(+$('seek').value); } }; for (const what of ['change', 'pointerup', 'touchend']) $('seek').addEventListener(what, drop);
   addEventListener('keydown', (e) => {

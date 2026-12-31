@@ -1,7 +1,7 @@
 // The snowflake puzzle: look at a finished snowflake, work out how it was cut, unfold and see. Or cut one for a friend.
 import { count, daily, dayOf, drawIcon, FIRST, help, marks, MOST, pack, PLACES, prune, puzzle, right, same, SHAPES, STEPS, whole } from './flake.js';
 import { createPaper, drawGoal, picture, sheet } from './paper.js';
-import { SNOW as T } from './text.js';
+import { CONTROLS, SNOW as T } from './text.js';
 
 const el = (tag, set = {}, ...kids) => { const n = Object.assign(document.createElement(tag), set); n.append(...kids); return n; };
 const button = (text, onclick, className = '') => el('button', { type: 'button', textContent: text, onclick, className });
@@ -24,8 +24,8 @@ const memory = {
 const LESSONS = T.lessons.length;                    // the first shows how the paper is folded, the others are the snowflakes in FIRST
 
 // gift: a snowflake that came with the link, by: who sent it. wear: gives the falling snow its shape. panel, walkOn: the shared words and buttons, and the way to the next place
-// onSolved: a snowflake is finished. onMade: the visitor cut one of their own. send: takes it to the lantern post. progress: opens the visitor's progress
-export function createTable({ sound, calm, gift, by, wear, panel, walkOn, send, progress, onSolved, onMade }) {
+// onSolved: a snowflake is finished. onMade: the visitor cut one of their own. send: takes it to the lantern post. progress: opens the visitor's progress. home: back to the main page
+export function createTable({ sound, calm, gift, by, wear, panel, walkOn, send, progress, home, onSolved, onMade }) {
   let kind = 'day', goal = null, flake = empty(), folded = false, past = [], state = 'cut', tries = 0, hints = 0, level = 0, shape = 'triangle', lesson = 0, turn = 0, asked = '', gave = false;
   let date = new Date();                              // the day whose snowflake is on the table
   let aside = null;                                   // the snowflake that waits while somebody looks at the lessons
@@ -35,12 +35,12 @@ export function createTable({ sound, calm, gift, by, wear, panel, walkOn, send, 
 
   // ---- the screen ----
   const title = el('h2', { id: 'table-title', dir: 'auto' }), side = button('', null), tally = el('figcaption', { className: 'tally' });
-  const other = button('', null);                     // the second button beside the title: the visitor's progress, or the way back to today's snowflake
+  const other = button('', null);                     // the last link under the title: the visitor's progress, or the way back to today's snowflake
   const numbers = el('div', { className: 'numbers' }, ...T.lessons.map((l, i) => { const b = button(String(i + 1), () => teach(i)); b.setAttribute('aria-label', T.lesson(i + 1, l.title)); return b; })); numbers.setAttribute('role', 'group'); numbers.setAttribute('aria-label', T.lessonsName);
   const wanted = el('canvas'), mine = el('canvas'), paper = createPaper(mine, calm), dots = el('div', { className: 'dots' }), stage = el('div', { className: 'stage' }, mine, dots);
   const left = el('figure', { className: 'goal' }, wanted, el('figcaption', { textContent: T.goal })), rightSide = el('figure', { className: 'mine' }, stage, tally);
   const shapes = el('fieldset', { className: 'shapes' }, el('legend', { textContent: T.shapes }), ...SHAPES.map((s) => { const input = el('input', { type: 'radio', name: 'shape', value: s, checked: s === shape, onchange() { shape = s; guide(); } }); input.setAttribute('aria-label', T.shape[s]); return el('label', { title: T.shape[s] }, input, drawIcon(s)); }));
-  const table = el('section', { id: 'table', hidden: true }, el('header', {}, title, side, other, numbers), el('div', { className: 'both' }, left, rightSide), shapes);
+  const table = el('section', { id: 'table', hidden: true }, el('header', {}, title, button(CONTROLS.home, home), side, other, numbers), el('div', { className: 'both' }, left, rightSide), shapes);
   table.setAttribute('aria-labelledby', 'table-title'); document.getElementById('panel').before(table);
   wanted.setAttribute('role', 'img'); mine.setAttribute('role', 'img');
   const say = (text) => panel.say(text || asked), buttons = panel.buttons;
@@ -157,7 +157,7 @@ export function createTable({ sound, calm, gift, by, wear, panel, walkOn, send, 
     const day = isDay(), was = result(), [n, h] = was ?? [tries, hints], isToday = day === dayOf(new Date()); remember(true); if (day && !was) memory.set({ scores: { ...memory.get().scores, [day]: [n, h] } });
     const before = kind === 'first' && learn(); if (!before) onSolved(quiet || !!was);      // a lesson counts once, and so does a day
     asked = kind === 'first' ? T.lessons[lesson].done : `${day && was ? T.already(isToday) : T.yes} ${T.score(n, h)}${isToday ? ` ${T.tomorrow}` : ''}`; say('');
-    if (kind === 'first') { const last = lesson === LESSONS - 1; side.hidden = last; buttons(last ? button(aside ? T.resume : T.toDay, () => leave()) : button(T.next, () => teach(lesson + 1)), walkOn); }
+    if (kind === 'first') { const last = lesson === LESSONS - 1; side.hidden = last; buttons(last ? button(aside ? T.resume.join('') : T.toDay, () => leave()) : button(T.next, () => teach(lesson + 1)), walkOn); }
     else {
       const mail = kind === 'friend' ? button(T.tell(by), () => tell(T.told(n), '')) : button(T.share, () => tell(!day ? T.result(n) : isToday ? T.dayResult(n) : T.pastResult(date, n), location.origin + location.pathname));
       const others = [...(kind === 'friend' ? [] : [button(T.more, more)]), mail, button(T.save, () => save(goal, ''))];
@@ -179,8 +179,8 @@ export function createTable({ sound, calm, gift, by, wear, panel, walkOn, send, 
   // was: how the snowflake was left before, if it was
   function lay(next, puzzle, head, text, was) {
     stash(); turn++; kind = next; goal = puzzle; ({ flake = empty(), folded = false, past = [], tries = 0, hints = 0 } = was ?? {}); past = [...past]; aim = glow = null; enter('cut'); table.dataset.kind = next; title.textContent = head; asked = text; say('');
-    // the way into the lessons, and out of them. From every other snowflake there is a way back to today's
-    const inside = next === 'first'; side.hidden = false; side.textContent = !inside ? T.teach : aside ? T.resume : T.skip; side.onclick = inside ? leave : look; other.hidden = inside; other.textContent = next === 'day' ? T.progress : T.out; other.onclick = next === 'day' ? progress : () => today(); numbers.hidden = !inside; [...numbers.children].forEach((b, i) => (i === lesson ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    // the way into the lessons, and out of them (small phones only show the first word of it). From every other snowflake there is a way back to today's
+    const inside = next === 'first'; side.hidden = false; side.replaceChildren(...(!inside ? [T.teach] : (aside ? T.resume : T.skip).map((t) => el('span', { textContent: t })))); side.onclick = inside ? leave : look; other.hidden = inside; other.textContent = next === 'day' ? T.progress : T.out; other.onclick = next === 'day' ? progress : () => today(); numbers.hidden = !inside; [...numbers.children].forEach((b, i) => (i === lesson ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
     left.hidden = !goal; if (goal) wanted.setAttribute('aria-label', T.flake(count(goal))); stage.style.removeProperty('--go'); sheets(); paper.sweep(); paper.show(flake, folded);
     if (inside && !lesson) { enter('fold'); drawDots(); paper.opened(); return folding(0); }
     if (was?.state === 'solved' || was?.state === 'made') { showTally(); paper.opened(); return was.state === 'made' ? made() : solved(true); }

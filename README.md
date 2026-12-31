@@ -14,7 +14,7 @@ Someone walks through a dark, snowy forest with a lantern. The wind almost puts 
 
 ## The walk after the film
 
-After the film you visit the same places yourself. Five small lanterns at the bottom of the screen show the way, and each one lights up when you have done something there. You can follow them in order or tap any of them.
+After the film you visit the same places yourself. Five small lanterns at the bottom of the screen show the way, and each one lights up when you have done something there. You can follow them in order or tap any of them. **Main page** at the top left brings you back to the beginning from everywhere, and nothing you made gets lost.
 
 | | |
 |---|---|
@@ -37,7 +37,7 @@ You see a finished paper snowflake and a folded piece of paper. Choose a pair of
 - **Your score is the number of unfolds.** Fewer is better, and the first result of a day counts. If you leave in the middle, your cuts and your score wait for you.
 - **Fold once more.** Cuts made before the extra fold appear 6 times, and most cuts made after it appear 12 times. That is where the thinking starts. You can open that fold again and keep cutting, as often as you like.
 - **Cut one for a friend.** Your snowflake travels in the link, and your friend has to work out how you made it. Then they can cut one back.
-- **Another one** gives you as many extra snowflakes as you like. They don't count. **Back to today's snowflake** always brings you back.
+- **Another one** gives you as many extra snowflakes as you like. They don't count. **Today's snowflake** always brings you back.
 - When you solve one, the large snowflakes falling through the film take its shape.
 
 ![A calendar with a snowflake for every solved day](docs/progress.jpg)

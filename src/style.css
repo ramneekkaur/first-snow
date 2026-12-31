@@ -48,7 +48,7 @@ button:disabled { opacity: .4; cursor: default; }
 #trail button + button::before { content: ''; position: absolute; right: calc(50% + 24px); width: calc(100% - 48px); top: 14px; height: 14px; opacity: .55; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14' fill='%23f3ece0'%3E%3Cellipse cx='5' cy='4' rx='3' ry='1.5'/%3E%3Cellipse cx='15' cy='10' rx='3' ry='1.5'/%3E%3C/svg%3E") center / 20px 14px space no-repeat; background-repeat: space no-repeat; }
 /* nothing lies on the film while it plays, or while the name stands alone */
-:is(body:not([data-at]), [data-at=film], [data-at=end]) :is(#panel, #trail, #shade), .moving #panel { opacity: 0; visibility: hidden; } .moving #trail { pointer-events: none; } .moving #trail button { pointer-events: none; }
+:is(body:not([data-at]), [data-at=film], [data-at=end]) :is(#panel, #trail, #shade), .moving :is(#panel, #home) { opacity: 0; visibility: hidden; } .moving #trail { pointer-events: none; } .moving #trail button { pointer-events: none; }
 .moving :is(#panel, #words) { opacity: 0; transition-duration: .35s; }
 
 #controls { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 16px; display: flex; gap: 10px; transition: opacity .6s; }
@@ -58,7 +58,7 @@ button:disabled { opacity: .4; cursor: default; }
 #home { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 16px; }
 #player { position: absolute; inset: auto 0 max(6px, env(safe-area-inset-bottom)); width: min(680px, 100% - 32px); margin: auto; isolation: isolate; font-size: 15px; font-variant-numeric: tabular-nums; }
 #player::before { content: ''; position: fixed; inset: auto 0 0; height: 190px; z-index: -1; pointer-events: none; background: linear-gradient(transparent, rgb(5 9 20 / .78)); }
-:is(#player, #controls, #home) { transition: opacity .6s; } body:not([data-at=film], [data-at=end]) :is(#player, #home), :is(#player, #home)[hidden] { display: none; }
+:is(#player, #controls, #home) { transition: opacity .6s; } body:not([data-at=film], [data-at=end]) #player, :is(body:not([data-at]), [data-at=start], [data-at=turn], [data-at=snowflake]) #home, :is(#player, #home)[hidden] { display: none; }
 .quiet:is([data-at=film], [data-at=end]) :is(#player, #controls, #home) { opacity: 0; pointer-events: none; } .quiet:is([data-at=film], [data-at=end]) { cursor: none; }
 #player div { display: flex; align-items: center; justify-content: center; gap: 22px; } #player div + div { gap: 14px; } #player span { opacity: .85; min-width: 2em; text-align: center; }
 #player button { width: 52px; height: 48px; padding: 0; display: grid; place-items: center; opacity: .9; } #player button:hover { opacity: 1; }
@@ -82,7 +82,7 @@ button:disabled { opacity: .4; cursor: default; }
 #wish p { margin: 0; overflow-wrap: anywhere; } #wish-text { font-style: italic; font-size: clamp(22px, 2.5vw, 34px); line-height: 1.3; text-wrap: balance; } #wish #wish-name { margin-top: .5em; font-size: clamp(18px, 1.7vw, 23px); } #wish-lights { font-size: 16px; opacity: .8; } #wish-lights:empty { display: none; }
 #wish div { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px; margin-top: 8px; } #wish button { pointer-events: auto; padding: 0; } #wish button:disabled { opacity: .7; } #wish [hidden] { display: none; }
 #grove { display: flex; justify-content: center; align-items: center; gap: 4px 18px; margin-bottom: 2px; font-size: 17px; text-shadow: 0 0 10px rgb(0 0 0 / .8); } #grove[hidden] { display: none; } #grove span { min-width: 8.6em; opacity: .85; font-variant-numeric: tabular-nums; } #grove button { white-space: nowrap; } #grove button:disabled { opacity: .35; }
-#sample { position: absolute; left: 16px; top: 14px; pointer-events: none; margin: 0; font-size: 14px; opacity: 0; } [data-at=valley] #sample { opacity: .6; }
+#sample { position: absolute; left: 22px; top: 52px; pointer-events: none; margin: 0; font-size: 14px; opacity: 0; } [data-at=valley] #sample { opacity: .6; }
 
 /* the sheets: making a personal link, hanging a wish, the list of wishes */
 .sheet { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 26px 28px; overflow: auto; color: var(--paper); background: #0e1626; border: 1px solid rgb(243 236 224 / .18); border-radius: 18px; }
@@ -181,7 +181,7 @@ button:disabled { opacity: .4; cursor: default; }
 @keyframes float { to { transform: translateY(-9px) rotate(5deg); } }
 @media (prefers-reduced-motion: reduce) { #table, #table .stage { transition: none; animation: none !important; } .next, .next::before { animation: none !important; } }
 @media (max-aspect-ratio: 95/100) {
-  #table { --s: min(80vw, calc((100dvh - 404px) / 1.6)); padding: max(10px, env(safe-area-inset-top)) 16px 254px; gap: 2px; } #table header { padding-top: 11px; } #table h2 { padding-right: 76px; font-size: clamp(17px, 4.9vw, 23px); } #table .both { flex-direction: column; gap: 6px; } #table .goal canvas { width: calc(var(--s) * .56); height: calc(var(--s) * .56); } #table .goal figcaption { inset: 50% auto auto calc(100% + 8px); width: 4.6em; text-align: left; line-height: 1.25; translate: 0 -50%; }
+  #table { --s: min(80vw, calc((100dvh - 404px) / 1.6)); padding: max(10px, env(safe-area-inset-top)) 16px 254px; gap: 2px; } #table header { padding-top: 11px; } #table h2 { padding-right: 76px; font-size: clamp(17px, 4.9vw, 23px); } #table header > button + button { margin-left: 14px; } .numbers { margin-left: 8px; } #table .numbers button { width: 27px; } #table .both { flex-direction: column; gap: 6px; } #table .goal canvas { width: calc(var(--s) * .56); height: calc(var(--s) * .56); } #table .goal figcaption { inset: 50% auto auto calc(100% + 8px); width: 4.6em; text-align: left; line-height: 1.25; translate: 0 -50%; }
   #table .tally { right: max(-96px, calc((var(--s) - 100vw) / 2 + 16px)); font-size: 17px; }
 }
 
@@ -227,5 +227,6 @@ button:disabled { opacity: .4; cursor: default; }
   .friends .head { display: block; } .friends .names { justify-content: start; margin: 8px 12px 0 44px; } .friends .names, .friends .marks { grid-template-columns: repeat(7, minmax(0, 26px)); gap: min(6px, 1.4vw); } .friends .mark { height: auto; aspect-ratio: 1; }
   .friends ol li { grid-template-columns: 30px minmax(0, 1fr) auto; padding-block: 7px 9px; } .friends .place, .friends .sum { grid-row: 1; } .friends .marks { grid-area: 2 / 2 / auto / span 2; } .friends .sum { grid-column: 3; } #progress .actions { gap: 4px 8px; } #progress .actions .main { padding: 0 18px; }
 }
-@media (max-width: 380px) { .friends form { display: grid; } .friends form .main { justify-self: start; } #others:has(button:nth-child(3)) { gap: 0 10px; } #others:has(button:nth-child(3)) button { padding-inline: 2px; font-size: clamp(15px, 4.6vw, 17px); white-space: nowrap; } }
+@media (max-width: 430px), (max-width: 700px) and (max-height: 460px) { #table header span + span { position: absolute; clip-path: inset(50%); } }
+@media (max-width: 380px) { #table header button { font-size: 15px; } #table header > button + button { margin-left: 12px; } .friends form { display: grid; } .friends form .main { justify-self: start; } #others:has(button:nth-child(3)) { gap: 0 10px; } #others:has(button:nth-child(3)) button { padding-inline: 2px; font-size: clamp(15px, 4.6vw, 17px); white-space: nowrap; } }
 @media (max-height: 460px) { #progress .tabs { align-self: end; margin-top: -40px; border: 0; } .friends ol li { min-height: 40px; } .said p { margin: 4px 0 0 !important; } }
