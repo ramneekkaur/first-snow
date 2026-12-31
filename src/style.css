@@ -227,5 +227,5 @@ button:disabled { opacity: .4; cursor: default; }
   .friends .head { display: block; } .friends .names { justify-content: start; margin: 8px 12px 0 44px; } .friends .names, .friends .marks { grid-template-columns: repeat(7, minmax(0, 26px)); gap: min(6px, 1.4vw); } .friends .mark { height: auto; aspect-ratio: 1; }
   .friends ol li { grid-template-columns: 30px minmax(0, 1fr) auto; padding-block: 7px 9px; } .friends .place, .friends .sum { grid-row: 1; } .friends .marks { grid-area: 2 / 2 / auto / span 2; } .friends .sum { grid-column: 3; } #progress .actions { gap: 4px 8px; } #progress .actions .main { padding: 0 18px; }
 }
-@media (max-width: 380px) { .friends form { display: grid; } .friends form .main { justify-self: start; } }
+@media (max-width: 380px) { .friends form { display: grid; } .friends form .main { justify-self: start; } #others:has(button:nth-child(3)) { gap: 0 10px; } #others:has(button:nth-child(3)) button { padding-inline: 2px; font-size: clamp(15px, 4.6vw, 17px); white-space: nowrap; } }
 @media (max-height: 460px) { #progress .tabs { align-self: end; margin-top: -40px; border: 0; } .friends ol li { min-height: 40px; } .said p { margin: 4px 0 0 !important; } }

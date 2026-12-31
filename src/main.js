@@ -334,10 +334,10 @@ function start() {
     clearTimeout(later); moved = dragging = paused = playing = false; document.body.classList.remove('paused'); sound.quiet(); sound.hush();
     next = null; dip = 1; since = 9; jump(0); set('start'); front(); draw(0); if (waiting()) roll();
   }
-  // the words and buttons of the first screen. Whoever comes with a friend link is asked first. A film for somebody stays free of everything else
+  // the words and buttons of the first screen. Whoever comes with a friend link is asked first. Signing in is offered until somebody has joined, but not on a film for somebody
   function front() {
     if (at !== 'start' || next) return; if (personal.friend && friends) $('gift').textContent = friends.note;
-    panel.say(START.hint); if (friends?.asked) panel.buttons(sayYes, begin); else panel.buttons(begin, who || (opened && reader), progress.any() ? mine : friends && !personal.sent && !personal.cut && signIn);
+    panel.say(START.hint); if (friends?.asked) panel.buttons(sayYes, begin); else panel.buttons(begin, who || (opened && reader), progress.any() && mine, friends && !friends.joined && !personal.sent && !personal.cut && signIn);
   }
   const spot = new THREE.Vector3();
   $('film').addEventListener('pointerdown', (e) => {

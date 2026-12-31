@@ -102,20 +102,24 @@ The wishes live in a small database. As long as it isn't connected, the tree sta
 
 You need this for real wishes, for friends and for your private page. A free [Supabase](https://supabase.com) project is enough.
 
-1. Make a new project on Supabase. Choose a region near your visitors.
+1. Make a new project on Supabase. Choose a region near your visitors, and leave **Enable Data API** on.
 2. Open **SQL Editor**, paste all of [supabase/schema.sql](supabase/schema.sql), and press **Run**. You can run it again later without losing anything.
 3. Open **Authentication**, then **Sign In / Providers**, and switch on **Allow anonymous sign-ins**. Somebody who hangs a wish or joins with a name gets a sign-in without an email, so they can come back to it later.
 4. In **Authentication**, open **Rate Limits** and raise the anonymous sign-ins from 30 to 150 an hour. The limit counts everybody behind one internet address, for example a whole school.
 5. In **Authentication**, open **Users**, press **Add user**, and make an account for yourself with your email and a good password. Then go back to the SQL Editor and run this with your email:
 
    ```sql
-   insert into snow.keepers select id from auth.users where email = 'YOUR EMAIL' on conflict do nothing;
+   insert into snow.keepers select id from auth.users where email = lower('YOUR EMAIL') on conflict do nothing;
+   select count(*) as keepers from snow.keepers;
    ```
-6. Copy two values: the **Project URL**, and the **publishable key** (it begins with `sb_publishable_`). In Vercel, open your project, then **Settings** and **Environment Variables**, and add them as `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`. Then deploy again.
 
+   It shows 1 when it worked.
+6. Copy two values: the **Project URL**, and the **publishable key** (it begins with `sb_publishable_`). In Vercel, open your project, then **Environment Variables**, and add them as `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`. Then open **Deployments** and choose **Redeploy** for the newest one.
 7. In Supabase, open **Authentication**, then **URL Configuration**. Set **Site URL** to the address of your site, for example `https://your-site.vercel.app/`, and add the same address to **Redirect URLs**.
 
 Both values from step 6 may be public. The **secret key** may not: never put it in Vercel, in this project or in a message.
+
+Supabase pauses free projects that are hardly used for about a week, and writes you an email before. You can start them again in the dashboard. Until then the film works, but without wishes and friends.
 
 To try the real database on your own computer, write the same two lines into a file called `.env.local`. Git leaves that file out. Signing in with Google there also needs `http://localhost:5173/**` in **Redirect URLs**.
 
