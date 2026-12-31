@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First Snow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="A short animated film in code, for the New Year.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="First Snow">
+<meta property="og:description" content="A short film for you, for the New Year. Press to begin.">
+<!-- Vercel fills in the real address here when it builds the site, see vite.config.js -->
+<meta property="og:image" content="https://YOUR-SITE.vercel.app/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main id="frame">
+  <canvas id="film" role="img" aria-label="An animated film: someone walks through a snowy forest with a lantern that almost blows out, rests while twelve small lights rise into the night, lights an old lantern for the next person, and reaches a mountain valley where other lanterns are moving in the dark before the sun rises."></canvas>
+  <div id="shade"></div>
+  <div id="words" aria-live="polite"></div>
+  <div id="intro"><p id="for" dir="auto"></p><h1 id="title">First Snow</h1><p id="gift" dir="auto"></p></div>
+  <section id="credit" aria-label="Credit"><p id="by"></p><p id="name"></p><div id="links"></div></section>
+  <section id="wish" aria-label="A wish" aria-live="polite"><p id="wish-text" dir="auto"></p><p id="wish-name" dir="auto"></p><p id="wish-lights"></p><div><button id="give"></button><button id="shut"></button><button id="report"></button></div></section>
+  <p id="sample" hidden></p>
+  <section id="panel" aria-label="What you can do here"><p id="say" role="status" dir="auto"></p><div id="first"></div><div id="others"></div></section>
+  <nav id="trail"></nav>
+  <button id="home"></button>
+  <div id="controls"><button id="mute" aria-pressed="true"></button></div>
+  <div id="player" role="group">
+    <div>
+      <button id="rewind"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6.5A10.5 10.5 0 1 1 6.1 13.4M16.4 2 11.8 6.5l4.6 4.5"/><text x="16" y="20.7"></text></svg></button>
+      <button id="pause"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="bars" d="M11.5 7.5v17M20.5 7.5v17"/><path class="go" d="M11 7l13.5 9L11 25z"/></svg></button>
+      <button id="forward"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6.5A10.5 10.5 0 1 0 25.9 13.4M15.6 2l4.6 4.5-4.6 4.5"/><text x="16" y="20.7"></text></svg></button>
+    </div>
+    <div><span id="now"></span><input id="seek" type="range" min="0" step="0.1" value="0"><span id="whole"></span></div>
+  </div>
+</main>
+<p id="nogl">This film needs WebGL, which is switched off in this browser. Please try another browser.</p>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
